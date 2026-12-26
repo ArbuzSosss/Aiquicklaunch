@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download project
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -21,16 +21,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android
-        uses: android-actions/setup-android@v3
-
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip AIQuickLaunchAndroid_4x2.zip -d .
+        run: unzip -o AIQuickLaunchAndroid_4x2.zip -d .
 
       - name: Build APK
         run: gradle -p AIQuickLaunchAndroid assembleDebug
